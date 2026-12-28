@@ -2,17 +2,18 @@
 
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import Button from "../UI/Button";
 
 const ThemeSwitcher = () => {
     const { resolvedTheme, setTheme } = useTheme();
-    const [ mounted, setMounted ] = useState(false);
     const t = useTranslations("themeSwitch");
 
-    useEffect(() => {
-        setMounted(true);
-    }, []);
+    const mounted = useSyncExternalStore(
+        () => () => {},
+        () => true,
+        () => false
+    );
 
     if(!mounted) {
         return null;

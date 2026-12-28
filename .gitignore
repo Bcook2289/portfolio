@@ -34,3 +34,26 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Python
+/backend/.venv/
+/backend/venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python testing and tooling
+/backend/.pytest_cache/
+/backend/.mypy_cache/
+/backend/.ruff_cache/
+/backend/.coverage
+/backend/htmlcov/
+
+# Python build artifacts
+/backend/build/
+/backend/dist/
+*.egg-info/
+
+# Environment files
+.env*
+!.env.example

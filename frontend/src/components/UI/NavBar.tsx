@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import ThemeSwitcher from "../Theme/ThemeSwitcher";
 import LocaleSwitcher from "./LocaleSwitcher";
