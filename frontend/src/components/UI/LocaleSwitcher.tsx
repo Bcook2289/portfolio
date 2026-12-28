@@ -1,22 +1,22 @@
 "use client"
 
 import { useLocale } from "next-intl";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import Button from "./Button";
 
 const LocaleSwitcher = () => {
 
     const locale = useLocale();
     const pathname = usePathname();
+    const router = useRouter();
 
     const switchLocale = locale === "en" ? "jp" : "en";
-    const targetPath = `/${switchLocale + pathname.replace(/^\/(en|jp)/, "")}`;
 
     return (
         <Button 
             label={locale === "en" ? "JP" : "EN"} 
             className="" 
-            href={targetPath}
+            onClick={() => router.replace(pathname, { locale: switchLocale })}
             variant="utility"
             />
     )

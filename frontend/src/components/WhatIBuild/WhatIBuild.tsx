@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import ScrollAnimation from "../UI/ScrollAnimation";
 import { buildAreas } from "../../utils/buildAreasData";
 import BracketHover from "../UI/BracketHover";
