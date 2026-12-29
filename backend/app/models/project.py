@@ -1,0 +1,80 @@
+from datetime import date, datetime
+
+from sqlalchemy import Date, DateTime, Integer, String, func
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.db.base import Base
+
+
+class Project(Base):
+    __tablename__ = "projects"
+
+    id: Mapped[int] = mapped_column(
+        Integer,
+        primary_key=True,
+    )
+
+    slug: Mapped[str] = mapped_column(
+        String(150),
+        unique=True,
+        nullable=False,
+    )
+
+    title_en: Mapped[str] = mapped_column(
+        String(200),
+        nullable=False,
+    )
+
+    title_ja: Mapped[str] = mapped_column(
+        String(200),
+        nullable=False,
+    )
+
+    role_en: Mapped[str] = mapped_column(
+        String(150),
+        nullable=False,
+    )
+
+    role_ja: Mapped[str] = mapped_column(
+        String(150),
+        nullable=False,
+    )
+
+    tagline_en: Mapped[str] = mapped_column(
+        String(300),
+        nullable=False,
+    )
+
+    tagline_ja: Mapped[str] = mapped_column(
+        String(300),
+        nullable=False,
+    )
+
+    start_date: Mapped[date] = mapped_column(
+        Date,
+        nullable=False,
+    )
+
+    end_date: Mapped[date | None] = mapped_column(
+        Date,
+        nullable=True,
+    )
+
+    status: Mapped[str] = mapped_column(
+        String(20),
+        nullable=False,
+        default="draft",
+    )
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now(),
+    )
+
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now(),
+        onupdate=func.now(),
+    )
