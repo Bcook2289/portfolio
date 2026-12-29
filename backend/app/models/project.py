@@ -1,9 +1,14 @@
 from datetime import date, datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import CheckConstraint, Date, DateTime, Integer, String, func
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
+
+
+if TYPE_CHECKING:
+    from app.models.project_section import ProjectSection
 
 
 class Project(Base):
@@ -88,4 +93,10 @@ class Project(Base):
         nullable=False,
         server_default=func.now(),
         onupdate=func.now(),
+    )
+
+    sections: Mapped[list["ProjectSection"]] = relationship(
+        back_populates="project",
+        cascade="all, delete-orphan",
+        order_by="ProjectSection.position",
     )
