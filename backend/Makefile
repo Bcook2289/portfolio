@@ -1,3 +1,5 @@
+# FIRST RUN source .venv/bin/activate
+
 .PHONY: dev
 
 dev:

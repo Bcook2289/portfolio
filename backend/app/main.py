@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.db.dependencies import get_db
+from app.api.routes.projects import router as projects_router
 
 app = FastAPI(
     title="Portfolio API",
@@ -12,6 +13,8 @@ app = FastAPI(
     debug=settings.debug
 )
 
+
+app.include_router(projects_router)
 
 @app.get("/health")
 async def health_check():
